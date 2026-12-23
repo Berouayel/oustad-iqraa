@@ -201,16 +201,16 @@ body:has(#uxSheet[open]){overflow:hidden}
 .uxList :is(a,button):hover,.uxList [aria-current],.uxList [aria-pressed=true]{color:#4b2eb5;background:#ede8ff}
 .uxList [aria-pressed=true]::after,.uxList [aria-current]::after{content:'✓';margin-inline-start:auto}
 .ohHero,main .azHero{position:relative;isolation:isolate;background:#fff3e2;overflow:hidden}
-.ohArt,main .azHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff3e6b8 0%,#fff3e685 32%,transparent 51%),var(--panorama) 52% top/cover no-repeat}
+.ohArt,main .azHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff3e643 0%,#fff3e690 34%,#fff3e680 40%,transparent 51%),var(--panorama) 52% top/cover no-repeat}
 [dir=rtl] .ohArt{transform:scaleX(-1)}
 .ohHero>.wrap{width:min(1240px,90%);display:flex;align-items:center;min-height:clamp(430px,38.4vw,680px)}
 .ohCopy{width:47%;padding:clamp(38px,4vw,80px) 0}
 .ohOrigin{display:flex;gap:10px;align-items:center;font-weight:650;font-size:1.02rem;color:#574738}
 .ohOrigin svg{width:25px;height:auto}
-.ohCopy h1{font-size:clamp(2.85rem,5vw,5.1rem);font-weight:800;line-height:1.07;letter-spacing:-.052em;margin:20px 0 0;color:#1d1a40}
+.ohCopy h1{font-size:clamp(2.85rem,5vw,5.1rem);font-weight:800;line-height:1.09;letter-spacing:-.052em;margin:20px 0 0;color:#1d1a40}
 .ohCopy h1 em{font-style:normal;color:#5e3bd9;position:relative;display:inline-block}
-.ohCopy h1 svg{position:absolute;bottom:-.18em;left:0;width:100%;height:.22em}
-.ohCopy p{color:#39344c;font-size:clamp(1.1rem,1.43vw,1.35rem);line-height:1.55;max-width:24em;margin:1.4em 0 1.35em;text-wrap:pretty;font-weight:500}
+.ohCopy h1 svg{position:absolute;bottom:-.28em;left:0;width:100%;height:.22em}
+.ohCopy p{color:#39344c;font-size:clamp(1.1rem,1.43vw,1.35rem);line-height:1.55;max-width:24em;margin:1.65em 0 1.35em;text-wrap:pretty;font-weight:500}
 .ohBtns{display:flex;flex-wrap:wrap;gap:12px}
 .ohBtns .btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;width:auto;min-height:54px;border:1px solid #e2daee;background:#fff;color:#392d68;border-radius:16px;padding:13px 21px;font-size:1.04rem;line-height:1.3;box-shadow:0 4px 12px #48245311;font-weight:650}
 .ohBtns .btn.primary{background:#6040df;border-color:#6040df;color:white;box-shadow:0 6px 18px #5237dc36}
@@ -236,17 +236,21 @@ main .maSteps li a p{color:#464359;font-size:1rem}
 .ohPaths a:hover{text-decoration:underline}
 html[data-contrast=on] .ohCopy,html[data-contrast=on] .azHero>div{background:white;padding:22px;border-radius:18px}
 html[data-contrast=on] :is(.uxList a,.uxList button,.maSteps li a){border:2px solid}
-@media(min-width:1800px){.ohArt{background-size:auto,auto 100%;background-position:center,calc(50% + 100px) top;mask-image:linear-gradient(90deg,transparent,#000 19% 84%,transparent)}}
+@media(min-width:1770px){.ohArt{background-position:center,100% top;background-size:auto,100% 100%}}
+@media(min-width:2030px){.ohArt{max-width:2040px;margin:auto;mask-image:linear-gradient(90deg,transparent,black 14% 91%,transparent)}}
+@media(min-width:781px) and (max-width:1240px){.ohArt{background-image:linear-gradient(90deg,#fff3e64d,#fff3e6da 37%,#fff3e6b5 44%,transparent 52%),var(--panorama)}}
+@media(min-width:781px){.ohCopy p{max-width:min(96%,24em)}.ohBtns .btn{flex:0 1 auto}}
+@media(max-width:1050px){html:not([data-text="0"]) .ohCopy{width:100%}html:not([data-text="0"]) .ohHero{padding-bottom:calc(46vw + 10px)}html:not([data-text="0"]) .ohArt{inset:auto 0 0;height:46vw;background:var(--panorama) 100% 0/auto 100% no-repeat;mask-image:linear-gradient(transparent,black 16%)}}
 @media(max-width:1120px){body header .bar #nav{gap:18px}body header #nav a{font-size:.95rem}.ohBtns .btn{padding:12px 14px;font-size:1rem}.ohCopy{width:48%}}
 @media(max-width:1000px){body header .bar #nav{display:none}body>header .bar{height:66px}.ohCopy{width:49%}.ohBtns{gap:8px}.ohBtns .btn{padding:12px;font-size:.95rem}.ohArt{background-position:center,44% top}main .maSteps li a{align-items:flex-start;flex-direction:column;padding:18px}.ohCopy h1{font-size:clamp(2.36rem,5.1vw,3.2rem)}}
 html:not([data-text="0"]) body header .bar #nav{display:none}
 @media(max-width:780px){
-.ohHero,main .azHero{background:#fff2e1;padding-bottom:45vw}
+.ohHero,main .azHero{background:#fff2e1;padding-bottom:calc(46vw + 8px)}
 .ohHero>.wrap{min-height:0}.ohCopy{padding:30px 0 0;width:100%}
 .ohArt,main .azHero:before{inset:auto 0 0;height:46vw;background:var(--panorama) 100% 0/auto 100% no-repeat;mask-image:linear-gradient(transparent,black 16%)}
-main .azHero{display:block;padding-bottom:41vw}main .azHero:before{height:42vw}
+main .azHero{display:block;padding-bottom:calc(42vw + 8px)}main .azHero:before{height:42vw}
 .ohCopy h1{font-size:clamp(2.5rem,9vw,3.55rem);margin-top:15px}
-.ohCopy p{margin:22px 0 20px;font-size:1.06rem;max-width:31em}
+.ohCopy p{margin:26px 0 20px;font-size:1.06rem;max-width:31em}
 .ohBtns .btn{min-height:50px;padding:12px 16px;font-size:1rem}
 main .maSteps ol{grid-template-columns:1fr;gap:12px}
 main .maSteps li a{flex-direction:row;align-items:center}
@@ -823,7 +827,7 @@ if(!v)return tx('Aucune voix française compatible. Vérifiez les voix installé
 let r=lang==='ma'&&!/^ar[-_]MA$/i.test(v.lang)?'الصوت المغربي ما متوفرش أو ما مختارش. غنقراو بصوت عربي والنطق يقدر يختلف. ':''
 return r+v.name+' · '+v.lang+' · '+(v.localService?tx('Sur l’appareil','على الجهاز','فالجهاز'):tx('Service vocal en ligne possible','قد يستعمل خدمة عبر الإنترنت','يقدر يستعمل خدمة فالإنترنت'))}
 function contentText(){
-let matches=[...root.querySelectorAll('.maOrigin,h1,h2,h3,p,.answer,.sop,.snote,.sgraph,.spieces b,.flow b,.miniTask b,.note b,.lessonlink b,.agecard span,.badge,.objects>div,output,.baritem,.tag,summary,.sub,.correct,.wrong,#feedback,#result')]
+let matches=[...root.querySelectorAll('.maOrigin,.ohOrigin,h1,h2,h3,p,.answer,.sop,.snote,.sgraph,.spieces b,.flow b,.miniTask b,.note b,.lessonlink b,.agecard span,.badge,.objects>div,output,.baritem,.tag,summary,.sub,.correct,.wrong,#feedback,#result')]
 return matches.filter(el=>el.getClientRects().length&&!el.closest('textarea,input,#notes')&&!el.querySelector('h1,h2,h3,p,.answer')&&!el.classList.contains('personal')).map(el=>el.classList.contains('signature')?brandVoice():Latin.spoken(el).trim().replaceAll('3aqlIA',tx('Aaklia','عقلية')).replaceAll('Oustad',tx('Oustad','أستاذ'))).filter(Boolean).join('. ')}
 function readPage(){let page=location.hash.split('/')[0];let txt=page==='#progression'?tx('Ma progression. ','تقدمي. ','فين وصلت. ')+state.done.length+tx(' leçons travaillées sur 150. ',' درسا من 150. ',' درس من 150. ')+family.finished.length+tx(' missions sur 54.',' مهمة من 54.',' مهمة من 54.'):contentText();readWords($('#talk'),txt||document.title)}
 function pauseVoice(){if(!playing)return;paused=!paused;if(paused)voicesEngine.pause();else voicesEngine.resume();$('#pauseTalk').textContent=paused?tx('Reprendre','متابعة','كمّل'):tx('Pause','توقف مؤقت','وقّف شوية')}
