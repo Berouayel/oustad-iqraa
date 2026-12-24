@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.56.1
@@ -55,6 +55,7 @@ jobs:
               assert.match(await p.innerText('[data-credit="0"]'),/6 msg/)
               await p.selectOption('#findMode','1')
               await search('Explique la photosynthèse')
+              assert.match(await first(),/ChatGPT/)
               await p.click('[data-pick="0"]')
               await p.waitForSelector('#maText')
               assert.equal(await p.inputValue('#maText'),'Explique la photosynthèse')
@@ -65,6 +66,7 @@ jobs:
               for(const l of ['fr','ar','ma','lat','zgh']){
                 await p.evaluate(l=>setLanguage(l),l)
                 await p.selectOption('#findMode','1')
+                await p.click('#fhMore summary')
                 for(const width of [320,390,768,1280]){
                   await p.setViewportSize({width,height:860})
                   await search('Trouve des études scientifiques avec sources')

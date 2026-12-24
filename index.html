@@ -5636,7 +5636,7 @@ const MyAI=(()=>{
     if(session.home){
       const button=el.closest('[data-fund]'),name=providers[+el.dataset.credit]
       const until=r?' · '+stamp(r.until).replace('T',' '):''
-      if(r)el.textContent=count(r)+' · '+t('restant~متبقي~باقي~ba9i')
+      if(r)el.textContent=count(r)+' · '+(r.n===0?t('épuisé~نفد~سالا~Sala'):t('dispo~متاح~باقي~ba9i'))
       button.setAttribute('aria-label',name+' · '+leftLabel()+' · '+el.textContent+until+' · '+manual())
       button.title=name+' · '+manual()+until
     }
@@ -5711,7 +5711,7 @@ const MyAI=(()=>{
  ['translate','Traduction~ترجمة~ترجمة~Terjama',/tradui|tradu[ciz]|translate|translation|ترجم|terjem|trjem/,[12,1,0,11],/translation|multilingual|languages/],
  ['code','Programmation~برمجة~برمجة~Code',/\b(?:python|java|sql|typescript|javascript|react|html|css|php|rust|code|script|debug|bug|programming|coding|api|c\+\+)|programmer|developpe|algorith|برمج|كود|بايثون/,[16,2,3,0,11,7],/coding|code generation|programming|software engineering|debug/],
  ['math','Mathématiques et logique~رياضيات ومنطق~رياضيات ومنطق~L7sab',/calcul|equation|math|resou|demontre|raisonnement|probabilit|integral|solve|theorem|logic|[0-9٠-٩]\s*[%٪×+÷*/=-]|احسب|رياضيات|معادل|حسب لي|7seb/,[3,0,11,1],/math|reasoning|logical|problem.solving/],
- ['long','Synthèse~تلخيص~تلخيص~Talkhis',/resum|synthese|synth[eé]tise|summari|tl;dr|لخص|تلخيص|lkhes/,[2,4,9,1,7],/summari|long.context|long.form/],
+ ['long','Synthèse~تلخيص~تلخيص~Talkhis',/\bresum|\bsynthese\b|\bsynthetise|\bsummari|tl;dr|لخص|تلخيص|lkhes/,[2,4,9,1,7],/summari|long.context|long.form/],
  ['write','Rédaction~كتابة~كتابة~Ktaba',/redige|reformule|corrige (?:ce texte|la grammaire|les fautes|mon texte)|lettre|courriel|mail\b|histoire|dissertation|rapport|write|essay|writing|اكتب|رسالة|كتب لي|kteb/,[2,0,7,1,4],/writing|creative|conversation|instruction/],
  ['learn','Apprentissage~تعلّم~تعلّم~Ta3allom',/explique|apprends|exercice|cours\b|lecon|quiz|explain|teach|اشرح|شرح|(?:^|\s)درس|تمرين|chra7|fhem/,[0,1,2,6,10],/instruction|conversation|question.answer|education/],
  ['ma','Darija~الدارجة~الدارجة~Darija',/dari[jg]a|دارجة|بالدارجه|بغيت|اشنو|واش|علاش|كيفاش|\b(?:chra7|3lach|bghit|wach|kifach|kteb|7seb|dial|dyal)\b/,[0,1,7,2],/arabic|multilingual/],
