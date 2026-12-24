@@ -24,9 +24,16 @@ jobs:
               p.setDefaultTimeout(5000)
               const errors=[],requests=[]
               p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
-              await p.route('https://**/*',r=>{requests.push(r.request().url());return r.abort()})
-              const url=require('node:url').pathToFileURL(process.cwd()+'/index.html').href
-              await p.goto(url+'#accueil')
+              await p.route('https://**/*',r=>{
+                const u=r.request().url()
+                if(u.startsWith('https://oustad.iqraa.ma/'))return r.continue()
+                requests.push(u)
+                if(u==='https://openrouter.ai/api/v1/models' && r.request().method()==='GET' && !r.request().postData() && !r.request().headers().authorization && !r.request().headers().referer)return r.continue()
+                return r.abort()
+              })
+              const url='https://oustad.iqraa.ma/?v=19'
+              await p.goto(url+'#accueil',{timeout:60000})
+              await p.waitForSelector('#fhAge')
               const search=async q=>{await p.fill('#findQ',q);await p.click('#findGo');await p.waitForSelector('.findCard')}
               assert.equal(await p.locator('.fhTile').count(),17)
               await search('Corrige mon code Python')
@@ -78,6 +85,25 @@ jobs:
               }
               assert.deepEqual(errors,[])
               assert.deepEqual(requests,[])
+              await p.evaluate(()=>setLanguage('fr'))
+              await p.setViewportSize({width:1440,height:900})
+              await p.selectOption('#findMode','0')
+              await p.fill('#findQ','Explique le code Python')
+              await p.click('#findGo')
+              await p.waitForSelector('.findCard',{timeout:12000})
+              console.log('LIVE',await p.innerText('.findMeta'))
+              console.log('RESULTS',await p.locator('.findCard h3').allTextContents())
+              assert.deepEqual(requests,['https://openrouter.ai/api/v1/models'])
+              assert.match(await p.innerText('.findMeta'),/modèles examinés/)
+              await p.setViewportSize({width:390,height:844})
+              await p.click('#findExample')
+              await p.click('#findGo')
+              assert.match(await first(),/Consensus/)
+              await p.click('#fhMore summary')
+              await save(13,0)
+              assert.match(await first(),/Elicit/)
+              assert.deepEqual(errors,[])
+              console.log('PASS live desktop catalogue and mobile specialist quota')
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1})
           NODE
