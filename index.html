@@ -381,6 +381,13 @@ html[data-text="2"] .ia14 .quickAI a{flex-direction:column;font-size:.86rem}
 .mSplit{display:block;border-radius:19px}.mDesk{padding:15px}.mPaper{padding:12px 16px}.mPaper strong{font-size:.91rem;display:inline}.mSeal{display:inline;margin-inline-end:10px;font-size:.78rem}.mBars{display:none}.mLine{padding:5px 0;font-size:.97rem}.mTask{padding:16px}.mTask p{margin-bottom:7px;font-size:.94rem}.mTask h2{margin-bottom:8px}.mClass .mOption{padding:8px 10px;margin:4px 0}.mCoach{padding:12px;margin-top:10px}.mCoach .mRow{gap:6px}.mCoach .mLink{padding:9px 10px}.mStrip{padding:16px;gap:8px}.mStrip>div{width:100%}.mStrip .mLink{font-size:.93rem;padding:9px 11px}
 }
 
+.mBy span{border-inline-start:1px solid #cbc7dc;padding-inline-start:12px;font-weight:500}
+.mClass.mBack{margin:12px auto 0}
+.mDesk.mDoc1,.mDesk.mDoc7{background-color:#235d90}.mDesk.mDoc2,.mDesk.mDoc8{background-color:#934528}.mDesk.mDoc3,.mDesk.mDoc6{background-color:#323778}.mDesk.mDoc4,.mDesk.mDoc9{background-color:#0f5668}.mDesk.mDoc5{background-color:#72523b}
+.mDoc4 .mBars,.mDoc5 .mBars,.mDoc8 .mBars,.mDoc9 .mBars,.mDoc6 .mBars{display:none}
+@media(max-width:740px){.mInfo{gap:4px}.mBy span{display:none}.mAge select{padding:4px}.mBy img{width:26px;height:26px}.mNav .mLink{font-size:.9rem}.mSteps{gap:3px}.mPaper .mSeal{margin-inline-end:6px}.mTask .mOption[aria-invalid=true]{border-color:#a96821}}
+@media(max-width:360px){.mAge{font-size:.78rem;gap:4px}.mAge select{max-width:83px}.mSteps span{font-size:.69rem}.mInfo{gap:3px}.mCoach .mLink{font-size:.9rem;padding-inline:7px}.mClass .mOption{overflow-wrap:anywhere}.mPaper strong{display:block;margin:0}}
+
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZmlsbD0iIzY4NDJlZCIgZD0iTTE5IDVRMjQgLTQgMjkgNUwzMiAxMiA0MCAxMVE0OSAxMSA0NSAyMEw0MCAyNyA0NCAzNFE0OCA0NCAzNyA0MkwyOSA0MCAyNCA0NlExOCA1MiAxNSA0MkwxMyAzNSA1IDMzUS00IDMwIDMgMjNMMTAgMTggOSAxMFE5IDEgMTkgNSIvPjxnIGZpbGw9IndoaXRlIiB0cmFuc2Zvcm09InJvdGF0ZSgtOSAyNCAyMykiPjxyZWN0IHg9IjE2IiB5PSIxNyIgd2lkdGg9IjUiIGhlaWdodD0iMTIiIHJ4PSIzIi8+PHJlY3QgeD0iMjciIHk9IjE3IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMiIgcng9IjMiLz48L2c+PC9zdmc+"></head>
 <body><div id="voiceBar"></div><button id="uxDismiss">×</button><header><div class="wrap bar"><div id="homeMark"></div><nav id="nav"></nav><div class="actions"><button id="comfort" aria-label="Confort de lecture" title="Taille du texte, contraste et voix">Aa</button><button id="search" title="Rechercher" aria-label="Rechercher"></button><a class="progressbtn" href="#progression"></a><button id="langPick"></button><button id="audioPick"></button><button id="menu" aria-label="Menu"></button></div></div></header><div id="sixbar"></div><main id="main"></main><footer><div class="wrap"><a href="#accueil" class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZmlsbD0iIzY4NDJlZCIgZD0iTTE5IDVRMjQgLTQgMjkgNUwzMiAxMiA0MCAxMVE0OSAxMSA0NSAyMEw0MCAyNyA0NCAzNFE0OCA0NCAzNyA0MkwyOSA0MCAyNCA0NlExOCA1MiAxNSA0MkwxMyAzNSA1IDMzUS00IDMwIDMgMjNMMTAgMTggOSAxMFE5IDEgMTkgNSIvPjxnIGZpbGw9IndoaXRlIiB0cmFuc2Zvcm09InJvdGF0ZSgtOSAyNCAyMykiPjxyZWN0IHg9IjE2IiB5PSIxNyIgd2lkdGg9IjUiIGhlaWdodD0iMTIiIHJ4PSIzIi8+PHJlY3QgeD0iMjciIHk9IjE3IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMiIgcng9IjMiLz48L2c+PC9zdmc+" width="31" alt="">Ous<span>tad</span></a><span>Une initiative de 3aqlIA</span><a href="#ressources">Ressources et méthode</a><a href="#progression">Ma progression</a></div></footer><dialog id="uxSheet" aria-labelledby="uxTitle"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
@@ -2412,7 +2419,7 @@ return `<div class="wrap ltPage ltAge${state.age}" id="ltRoot" data-voice="idle"
 <div class="ltPanel ltSuggest"><small>${r[1]}</small><h3>${name(r[0])}</h3>${btn('ltPlan',T('Ma prochaine étape','خطوتي التالية','الخطوة الجاية'),'ltGhost')} <a href="#passeport">${T('Passeport','الجواز','الجواز')}</a></div>
 <details class="ltPanel"><summary>${T('Mémoire et confidentialité','الذاكرة والخصوصية','الذاكرة والخصوصية')}</summary><p>${T('Les messages restent en mémoire dans cet onglet. Seuls les thèmes et résultats sont conservés dans le profil local. Les scores d’Oustad ne valident pas le passeport.','تبقى الرسائل في التبويب فقط. يحفظ الملف المحلي المواضيع والنتائج. نتائج أستاذ لا تمنح اعتماد الجواز.','الرسائل كتبقى فهاد الصفحة. كيتحفظو غير المواضيع والنتائج فالبروفايل. نقط أستاذ ما كتصادقش على الجواز.')}</p>${btn('ltForget',T('Réinitialiser Oustad','تصفير أستاذ','مسح ذاكرة أستاذ'),'ltGhost')}</details>
 <div id="ltModel"></div></aside>
-<article class="ltChat"><div class="ltCurrent"><div><small>${theme(n)}</small><h2>${name(n)}</h2></div>${tag(n,courseLabel())}</div>
+<article class="ltChat"><div class="ltCurrent"><div><small>${Master.context()===null?theme(n):Master.title()}</small><h2>${Master.current()||name(n)}</h2></div>${tag(n,courseLabel())}</div>
 <div id="ltLog" role="log" aria-live="polite" aria-label="${title()}"></div>
 <div class="ltSend">${Latin.assist()}<div class="ltQuick" id="ltQuick"></div><div id="nvVoice"></div><div class="cMini">${go("campus/2",T("Clavier darija","لوحة الدارجة","كلافيي الدارجة"))}${go("campus/8",T("Voix et moteurs","الصوت والمحركات","الصوت والموديلات"))}</div><form id="ltForm"><textarea dir="auto" id="ltInput" maxlength="850" rows="2" placeholder="${Latin.active()?'Sowel Oustad… Matalan, kifach kat3ellem l’IA ?':T('Posez une question, même avec vos mots…','اكتب سؤالك بكلماتك…','سولني بكلامك…')}" aria-label="${T('Votre question','سؤالك','سؤالك')}">${esc(draft)}</textarea><button type="submit" id="ltSubmit">${send()}</button></form>
 <div class="ltTools">${btn('ltMic',iconMic()+microName(),'ltMic','aria-pressed="false"')} ${btn('ltHands',T('Dialogue','حوار','حوار'),'ltGhost')} ${btn('ltAuto',ic('sound',18)+T('Lecture auto','قراءة تلقائية','قرا تلقائيا'),'ltGhost','aria-pressed="'+s.speak+'"')} ${btn('ltStop','■ '+T('Stop','توقف','حبس'),'ltGhost')} ${signal()}</div>
@@ -2435,7 +2442,7 @@ on('ltEnable',()=>{if(pending)return;netEnabled=!netEnabled;version++;draw()})
 function chips(){
 let actions=question?question.order.map((j,k)=>['choice',('AB'[k])+' · '+pair()[j],j]).concat([['hint',help()],['repeat',T('Répéter','كرّر','عاود')],['stop',T('Sortir','خروج','خرج')]]):checking!==null||workshopPrompt?[['stop',T('Annuler','إلغاء','رجع')]]:[
 ['easy',simple()],['ex',plus()],['quiz',challenge()],['build',T('Créer un prompt','إنشاء طلب','نصاوب برومبت')],['teach',T('À moi d’expliquer','دوري لأشرح','نشرح ليك')],['hard',T('Aller plus loin','تعمّق','زيد تعمّق')],['next',T('Notion suivante','المفهوم التالي','الفكرة الجاية')]]
-$('#ltQuick').innerHTML=actions.map((a,j)=>btn('ltQ'+j,esc(a[1]),'ltChip'+(a[0]==='choice'?' answer':''))).join('')
+if(Master.context()!==null&&!question&&checking===null&&!workshopPrompt)actions=[['easy',simple()],['ex',plus()],['hard',T('Pourquoi ?','لماذا؟','علاش؟')],['hint',help()]];$('#ltQuick').innerHTML=actions.map((a,j)=>btn('ltQ'+j,esc(a[1]),'ltChip'+(a[0]==='choice'?' answer':''))).join('')
 actions.forEach(([cmd,t,v],j)=>on('ltQ'+j,()=>submit(t,false,cmd,v)))}
 function refreshHits(q){
 let items=q?search(q).map(h=>h.id).slice(0,7):[...new Set([...mem().recent,0,14,25,20,39,95])].slice(0,5)
@@ -2443,7 +2450,7 @@ $('#ltHits').innerHTML=items.map((n,i)=>btn('ltTerm'+i,name(n),'ltTopic','aria-p
 items.forEach((n,i)=>on('ltTerm'+i,()=>submit(name(n),false,'select',n)))}
 function draw(){NourVoice.cancel();
 if(!shown)return
-root.innerHTML=Master.back()+AtlasIA.teacher()+askBox();log();chips();refreshHits('');localModelBox()
+root.innerHTML=(Master.context()===null?AtlasIA.teacher():Master.back())+askBox();log();chips();refreshHits('');localModelBox()
 $('#ltSearch').oninput=e=>refreshHits(e.target.value)
 $('#ltInput').oninput=e=>draft=e.target.value
 if(Latin.active())for(let [j,q] of ['3lach l’IA katghlet ?','Ma fhemtch','3tini mital','3tini tamrin'].entries()){let b=$('#latAsk'+j);if(b){b.disabled=pending;b.onclick=()=>{if(!pending){draft=q;$('#ltInput').value=q;$('#ltInput').focus()}}}}
@@ -2513,8 +2520,8 @@ if(spoken||mem().speak){let t=turns.at(-1);speak(t.text,t.l,spoken)}
 function page(v,i){
 shown=true;notice='';let n=lastHash===location.hash&&lastLang&&lastLang!==lang&&valid(topic)?topic:v!=null&&v!==''?i:topic??recommendation()[0]
 if(!valid(n))n=0
-if(topic!==n||!turns.length){workshopPrompt=null;question=null;checking=null;focus(n);greet()}
-else if(lastLang!==lang)say(question?questionText():explain(n))
+if(topic!==n||!turns.length){workshopPrompt=null;question=null;checking=null;focus(n);if(Master.context()===null)greet()}
+else if(lastLang!==lang&&Master.context()===null)say(question?questionText():explain(n))
 if(Master.context()!==null){question=null;checking=null;workshopPrompt=null;let brief=Master.coach('','brief');if(turns.at(-1)?.text!==brief)say(brief)}let incoming=Campus.take();if(incoming)draft=incoming;lastHash=location.hash;lastLang=lang
 document.title=title()+' · Oustad V15 · 3aqlIA'
 draw();window.scrollTo(0,0)}
@@ -4873,6 +4880,7 @@ function restore(s){
  })}
 }
 const get=()=>state.class15=restore(state.class15)
+const media=()=>['Ticket~وصل~تيكي~Ticket','Horaire~جدول القطار~توقيت~Taw9it','Coupon~قسيمة~بون~Bon','Réservation~حجز~حجز~7ejz','Registre~سجل~السجل~Sijil','Archive~أرشيف~أرشيف~Archive','Bilan~حصيلة~الحساب~L7sab','Commande~طلبية~طلب~Talab','Sondage~استطلاع~تصويت~Taswit','Programme~برنامج~برنامج~Barnamaj'].map(t)
 const title=()=>t('La classe pratique~القسم التطبيقي~القسم التطبيقي~L9ism tatbi9i')
 const play=()=>t('Essayer avec Oustad~جرّب مع أستاذ~جرّب مع أستاذ~Jerreb m3a Oustad')
 const num=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).trim().replace(/^0+(?=\d+$)/,'')
@@ -4886,7 +4894,7 @@ function lesson(i,r,stage,young){
  [amount,h,c,amount<h?amount-c:amount,amount<h?amount:amount-c,amount<h?amount+' < '+h:amount+' ≥ '+h+' → '+amount+' − '+c,'DH'],
  [people,seats,1,Math.floor(people/seats),Math.ceil(people/seats),a+' × '+seats+' = '+a*seats+(people>a*seats?' < '+people:''),''],
  [b,c,a-1,b+c,b+c-a+1,b+' + '+c+' − '+(a-1),''],
- [y,y+2,y+4,y+4,y,t('Enquête~البحث~البحث~Ba7t')+' → '+y,''],
+ [y,y+2,y+4,y+4,y,t('Enquête~البحث~البحث~Ba7t'),''],
  [h,b,c,h-b,h-b-c,h+' − '+b+' − '+c,'DH'],
  [a,young?2:6,c,a+c,a*(young?2:6)+c,a+' × '+(young?2:6)+' + '+c,''],
  [h+30,b,c,h+30,b+c,b+' + '+c,''],
@@ -4917,14 +4925,15 @@ const due=z=>z.wins&&z.due<=Date.now()
 const status=z=>!z.wins?(z.stage?t('En cours~قيد الإنجاز~بديتي~Bditi'):t('À découvrir~للاكتشاف~جرّب~Jerreb')):due(z)?t('À revoir~للمراجعة~راجع~Raje3'):z.guided?t('Avec aide~بمساعدة~بالمساعدة~B lmosa3ada'):t('En autonomie~بشكل مستقل~بوحدك~Bo7dek')
 const ages=['7–10','11–14','15–17','18–25','26–59','60–77+']
 const age=()=>`<label class="mAge">${t('Mon âge~عمري~عمري~3omri')} <select id="mAge">${ages.map((x,i)=>`<option value="${i}" ${state.age===i?'selected':''}>${x}</option>`).join('')}</select></label>`
-function strip(){
+function strip(all=false){
  let n=next(),s=get().slots[n]
- return `<div class="mStrip"><div><b>${title()} · <bdi>${progress()}/10</bdi></b><div>${n===null?t('Toutes les enquêtes terminées~أتممت كل التحقيقات~ساليتي كلشي~Saliti kolchi'):AtlasIA.courses[n][0]+' · '+t(data[n][0])}</div></div>${n===null?'':link(href(n),due(s)?status(s):s.stage?t('Continuer~تابع~كمّل~Kemmel'):play(),'mMain')}${link('classe',t('Les 10 enquêtes~التحقيقات العشرة~10 تحقيقات~10 ta79i9at'))}</div>`
+ return `<div class="mStrip"><div><b>${title()} · <bdi>${progress()}/10</bdi></b><div>${n===null?t('Toutes les enquêtes terminées~أتممت كل التحقيقات~ساليتي كلشي~Saliti kolchi'):AtlasIA.courses[n][0]+' · '+t(data[n][0])}</div></div>${n===null?'':link(href(n),due(s)?status(s):s.stage?t('Continuer~تابع~كمّل~Kemmel'):play(),'mMain')}${all?'':link('classe',t('Les 10 enquêtes~التحقيقات العشرة~10 تحقيقات~10 ta79i9at'))}</div>`
 }
 function board(){
  let s=get()
- return `<div class="mRow"><h1>${title()}</h1>${age()}</div><p>${t('Repère une erreur dans une réponse fictive, corrige-la et teste ta méthode sur un nouveau cas.~اكتشف خطأ في جواب افتراضي وصححه ثم اختبر طريقتك في حالة جديدة.~لقا الغلط فجواب خيالي وصلحو وجرّب فحالة جديدة.~L9a lghalat f jawab khayali w sel7o w jerreb f 7ala jdida.')}</p>${strip()}<div class="mGrid">${data.map((r,i)=>`<a href="#classe/${i}" class="mTile"><div class="mRow">${AtlasIA.ico(i,38)}<small>${status(s.slots[i])}</small></div><h3>${t(r[0])}</h3><bdi>${AtlasIA.courses[i][0]}</bdi> · ${t(AtlasIA.courses[i][3])}</a>`).join('')}</div>`
+ return `<div class="mRow"><h1>${title()}</h1>${age()}</div><p>${t('Repère une erreur dans une réponse fictive, corrige-la et teste ta méthode sur un nouveau cas.~اكتشف خطأ في جواب افتراضي وصححه ثم اختبر طريقتك في حالة جديدة.~لقا الغلط فجواب خيالي وصلحو وجرّب فحالة جديدة.~L9a lghalat f jawab khayali w sel7o w jerreb f 7ala jdida.')}</p>${strip(true)}<div class="mGrid">${data.map((r,i)=>`<a href="#classe/${i}" class="mTile"><div class="mRow">${AtlasIA.ico(i,38)}<small>${status(s.slots[i])}</small></div><h3>${t(r[0])}</h3><bdi>${AtlasIA.courses[i][0]}</bdi> · ${t(AtlasIA.courses[i][3])}</a>`).join('')}</div>`
 }
+const proof=w=>w.math+([2,3,5].includes(id)?' → ':' = ')+w.ans+' '+w.unit
 const steps=()=>['Repérer~اكتشاف~لقا~L9a','Corriger~تصحيح~صلّح~Selle7','Relancer~متابعة~عاود سول~3awed swel','Réessayer~تطبيق~جرّب~Jerreb'].map(t)
 const ep=()=>t('Indice~تلميح~تلميح~Talmih')
 const answerBar=()=>`<form id="mForm"><input id="mValue" dir="ltr" autocomplete="off" inputmode="numeric" maxlength="10" placeholder="${id===1?'hh:mm':'…'}" aria-labelledby="mQ"><bdi>${caseNow.unit}</bdi><button class="mLink mMain">${t('Vérifier~تحقق~تأكد~T2kked')}</button></form>`
@@ -4937,7 +4946,7 @@ function question(z){
  body=options.map(({a,b,key},j)=>btn('pick'+key,`<span>${'ABC'[j]}</span>${a} <bdi>${b}</bdi>`,'mOption')).join('')
  }else if(step===2){
  head=t('Quelle consigne évite ce piège ?~أي طلب يتفادى الخطأ؟~بأش غادي تعاود تسول؟~Bach ghadi t3awed tswel?')
- let prev=lesson(id,z.round,1,state.age===0);note='<bdi>✓ '+prev.math+' = '+prev.ans+' '+prev.unit+'</bdi><br>'+l[6]
+ let prev=lesson(id,z.round,1,state.age===0);note='<bdi>✓ '+proof(prev)+'</bdi><br>'+l[6]
  let prompts=[7,8];if((z.round+id)%2)prompts.reverse()
  body=prompts.map((k,j)=>btn('ask'+k,`<span>${'AB'[j]}</span>${l[k]}`,'mOption')).join('')
  }else{
@@ -4949,7 +4958,7 @@ function question(z){
 }
 function paper(z){
  let {values,code,fresh}=caseNow
- return `<div class="mDesk"><div class="mPaper"><div class="mSeal"><bdi>Oustad</bdi> · <bdi>№ ${code}</bdi></div><strong>${fresh?t('Nouveau document~وثيقة جديدة~ورقة جديدة~Wer9a jdida'):t('Document de départ~الوثيقة الأصلية~الورقة اللولة~Lwer9a lwla')}</strong>${values.map(([a,b])=>`<div class="mLine"><span>${a}</span><bdi>${b}</bdi></div>`).join('')}${id===7?`<small dir="ltr">${values[0][1]} boxes of ${values[1][1]} cups each + ${values[2][1]} extra</small>`:''}<div class="mBars"></div></div></div>`
+ return `<div class="mDesk mDoc${id}"><div class="mPaper"><div class="mSeal"><bdi>${media()[id]}</bdi> · <bdi>№ ${code}</bdi></div><strong>${fresh?t('Nouveau document~وثيقة جديدة~ورقة جديدة~Wer9a jdida'):t('Document de départ~الوثيقة الأصلية~الورقة اللولة~Lwer9a lwla')}</strong>${values.map(([a,b])=>`<div class="mLine"><span>${a}</span><bdi>${b}</bdi></div>`).join('')}${id===7?`<small dir="ltr">${values[0][1]} boxes of ${values[1][1]} cups each + ${values[2][1]} extra</small>`:''}<div class="mBars"></div></div></div>`
 }
 const tip=()=>caseNow.labels[5]
 function hint(z){
@@ -4964,12 +4973,12 @@ function tutor(z){
 }
 function result(z){
  let {labels:l,ans,math,unit}=caseNow,n=next(),c=AtlasIA.courses[id]
- return `<div class="mDone"><small>✓ ${status(z)}</small><h2 id="mQ" tabindex="-1">${t('Enquête réussie~أتممت التحقيق~نجحتي~Nje7ti')}</h2><bdi>${math} = ${ans} ${unit}</bdi><p>${l[6]}</p><b>${t('Ta prochaine consigne~طلبك المقبل~الطلب ديالك~Talab dyalek')} · ${c[0]}</b><p>« ${l[7]} »</p><small>${t('Révision conseillée~المراجعة المقترحة~وقت المراجعة~We9t moraja3a')} · ${new Date(z.due).toLocaleDateString(lang==='fr'||Latin.active()?'fr-MA':'ar-MA')}</small><div class="mRow">${n!==null&&n!==id?link(href(n),t('Enquête suivante~التحقيق التالي~التحقيق الجاي~Ta79i9 jay'),'mMain'):link('classe',title(),'mMain')} ${btn('again',t('Refaire~إعادة~عاود~3awed'))}</div></div>`
+ return `<div class="mDone"><small>✓ ${status(z)}</small><h2 id="mQ" tabindex="-1">${t('Enquête réussie~أتممت التحقيق~نجحتي~Nje7ti')}</h2><bdi>${proof(caseNow)}</bdi><p>${l[6]}</p><b>${t('Ta prochaine consigne~طلبك المقبل~الطلب ديالك~Talab dyalek')} · ${c[0]}</b><p>« ${l[7]} »</p><small>${t('Révision conseillée~المراجعة المقترحة~وقت المراجعة~We9t moraja3a')} · ${new Date(z.due).toLocaleDateString(lang==='fr'||Latin.active()?'fr-MA':'ar-MA')}</small><div class="mRow">${n!==null&&n!==id?link(href(n),t('Enquête suivante~التحقيق التالي~التحقيق الجاي~Ta79i9 jay'),'mMain'):link('classe',title(),'mMain')} ${btn('again',t('Refaire~إعادة~عاود~3awed'))}</div></div>`
 }
 function draw(focus=false){
  let z=get().slots[id],c=AtlasIA.courses[id]
  caseNow=lesson(id,z.round,z.stage,state.age===0)
- let top=`<div class="mRow"><div class="mBy">${AtlasIA.ico(id,32)} <bdi>${c[0]}</bdi> · ${t(c[3])}</div>${age()}</div><h1>${caseNow.labels[0]}</h1>`
+ let top=`<div class="mRow mInfo"><div class="mBy">${AtlasIA.ico(id,32)} <bdi>${c[0]}</bdi><span>${t(c[3])}</span></div>${age()}</div><h1>${caseNow.labels[0]}</h1>`
  let rail=`<div class="mSteps">${steps().map((x,j)=>`<span class="${j<z.stage?'past':j===z.stage?'now':''}" ${j===z.stage?'aria-current="step"':''}><i>${j<z.stage?'✓':j+1}</i>${x}</span>`).join('')}</div>`
  view.innerHTML=top+rail+`<div id="mPanel" class="mSplit">${paper(z)}<div class="mTask">${z.stage===4?result(z):question(z)}</div></div>`+(z.stage<4?tutor(z):'')+`<div class="mFoot">${link('ecole/'+id,t('École~مدرسة~مدرسة~Madrassat')+' '+c[0])} ${link('oustad/0/enquete/'+id,t('Parler à Oustad~تحدث مع أستاذ~هضر مع أستاذ~Hder m3a Oustad'))}</div>`
  if(focus){$('#mQ').focus?.({preventScroll:true});$('#mPanel').scrollIntoView?.({block:'nearest'})}
@@ -5018,12 +5027,15 @@ function coach(s='',act=null){
  let i=context()
  if(i===null)return ''
  let z=get().slots[i],w=lesson(i,z.round,z.stage,state.age===0),l=w.labels,mode=norm(s).toLowerCase(),label=l[0]+' · '+AtlasIA.courses[i][0]+'. '
- if(act==='brief')return label+steps()[Math.min(z.stage,3)]+'. '+w.values.map(([a,b])=>a+' '+b.trim()).join(', ')+'. '+(z.stage===4?l[6]:t('Que faut-il vérifier pour trouver la bonne réponse ?~ما الذي يجب التحقق منه لإيجاد الجواب؟~أشنو خاصنا نراجعو باش نلقاو الجواب؟~Chno khassna nraj3o bach nl9aw ljawab?')+' '+l[4]+'.')
+ if(act==='brief'){
+ let facts=w.values.map(([a,b])=>a+' · '+b.trim()).join(' / ')+'. '
+ return facts+(z.stage===4?l[6]:z.stage===2?l[6]+' '+t('Quelle précision pourrais-tu ajouter à ta demande ?~ما التفصيل الذي يمكنك إضافته إلى طلبك؟~أشنو تقدر تزيد فالطلب ديالك؟~Chno t9der tzid f talab dyalek?'):z.stage===0?t('Compare ces trois données à la réponse proposée. Quelle ligne faut-il recalculer ou vérifier ?~قارن المعطيات بالجواب المقترح. أي سطر يجب التحقق منه؟~قارن المعطيات بالجواب. شنو هو السطر اللي خاصك تراجع؟~9aren lma3loumat b ljawab. Chno howa ster lli khassk traje3?'):l[4]+' ? '+t('Propose un nombre ou demande-moi un indice.~اقترح رقما أو اطلب تلميحا.~عطيني رقم ولا طلب تلميح.~3tini ra9m wla tleb talmi7.'))
+}
  if(act&& !['easy','ex','hard','hint'].includes(act))return ''
  let text=''
  if(act==='ex'||/exemple|mital|matal|مثال/.test(mode)){
  let alt=lesson(i,z.round+2,1,state.age===0)
- text=t('Autre cas~مثال آخر~مثال آخر~Mital akhor')+' · '+alt.values.map(([a,b])=>a+' '+b).join(', ')+'. '+alt.math+' = '+alt.ans+' '+alt.unit+'. '+l[6]
+ text=t('Autre cas~مثال آخر~مثال آخر~Mital akhor')+' · '+alt.values.map(([a,b])=>a+' '+b).join(', ')+'. '+alt.math+([2,3,5].includes(i)?' → ':' = ')+alt.ans+' '+alt.unit+'. '+l[6]
  }else if(act==='hard'||/pourquoi|3lach|لماذا|علاش|source|preuve/.test(mode))text=l[6]+' '+t(AtlasIA.courses[i][4])
  else if(/prompt|consigne|relance|طلب|صياغة|talab/.test(mode))text=l[7]+' '+l[6]
  else if(/^[0-9٠-٩۰-۹ :]+$/.test(s)&&[1,3].includes(z.stage)){
@@ -5033,11 +5045,12 @@ function coach(s='',act=null){
  if(text){if(z.stage<4){z.help=true;persist()}return label+text}
  return ''
 }
+function current(){let i=context();return i===null?'':t(data[i][0])+' · '+AtlasIA.courses[i][0]}
 function back(){
  let i=context()
  return i===null?'':`<div class="mClass wrap">${link(href(i),'↩ '+t(data[i][0]),'mMain')}</div>`
 }
-return {context,back,coach,restore,route,leave,strip,play,start,title,lesson,respond,next}
+return {current,context,back,coach,restore,route,leave,strip,play,start,title,lesson,respond,next}
 })()
 
 
