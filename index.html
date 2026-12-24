@@ -5539,7 +5539,7 @@ const MyAI=(()=>{
  window.addEventListener?.('focus',drawLedger)
  function courseAnswer(q){
    let input=q.split('\n')[0].trim().slice(0,250)
-   let m=input.replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*%\s*(?:sur|de|of|من)\s*(\d+(?:\.\d+)?)/i)
+   let m=input.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/[٪％]/g,'%').replace(/[،٫,]/g,'.').replace(/[\u061C\u200e\u200f]/g,'').match(/(\d+(?:\.\d+)?)\s*%\s*(?:sur|de|of|من)\s*(\d+(?:\.\d+)?)/i)
    if(m&&+m[1]<=100&&+m[2]<1e10){
      const a=+m[1],x=+m[2],v=Number((a*x/100).toFixed(6))
      return [x+' × '+a+' / 100 = '+v,t('Après une remise~بعد الخصم~من بعد التخفيض~Men be3d remise')+' · '+x+' − '+v+' = '+Number((x-v).toFixed(6)),t('Contrôle le montant de départ et distingue la remise du prix final.~تحقق من الثمن الأصلي وميّز الخصم عن السعر النهائي.~راجع الثمن وفرق بين التخفيض والثمن النهائي.~Raje3 taman w remise.')].join('\n')
@@ -5663,7 +5663,7 @@ const MyAI=(()=>{
      if(!$('#maOK').checked)return notice(t('Confirme ton accord après relecture.~أكد موافقتك بعد المراجعة.~أكد الموافقة من بعد المراجعة.~2kked lmowafa9a.'))
      $('#maOK').checked=false;$('#maRemaining').textContent=''
    }
-   let j=job={ctrl};j.timer=setTimeout(()=>{if(job===j){stop();busy(false);notice(t(errors.wait))}},45000)
+   let j=job={ctrl};j.timer=setTimeout(()=>{if(job===j){stop();busy(false);notice(t(errors.wait))}},remote?45000:150000)
    busy(true);notice(t('Réponse en cours…~جارٍ إعداد الجواب…~كنوجد الجواب…~Kanwejjed…'))
    let label=t('Modèle du navigateur~نموذج المتصفح~موديل المتصفح~Modèle local'),a
    try{
@@ -5684,7 +5684,16 @@ const MyAI=(()=>{
       if(!engine||await engine.availability()!=='available'||signal.aborted)throw Error('local')
       j.engine=await engine.create({signal})
       if(signal.aborted){j.engine.destroy();return}
-      a=await j.engine.prompt(q,{signal})
+      if(typeof j.engine.promptStreaming==='function'){
+        const parts=j.engine.promptStreaming(q,{signal})
+        a=''
+        for await(const chunk of parts){
+          if(job!==j)return
+          a+=chunk
+          notice(t('Rédaction sur cet appareil…~جارٍ إعداد الرد على هذا الجهاز…~كنكتب فهاد الجهاز…~Kanekteb f had ljihaz…')+' '+a.length)
+          if(a.length>=18000)break
+        }
+      }else a=await j.engine.prompt(q,{signal})
     }
     if(job!==j)return
     if(typeof a!=='string'||!a.trim())throw Error('fail')
