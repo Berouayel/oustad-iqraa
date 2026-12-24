@@ -1,0 +1,81 @@
+name: Contrôle de l'accueil Oustad
+on:
+  push:
+    branches: [qa/oustad-accueil-v19]
+permissions:
+  contents: read
+jobs:
+  accueil:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.56.1
+      - name: Comparateur, quotas et navigation
+        run: |
+          node <<'NODE'
+          const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+          ;(async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true})
+            try{
+              const p=await browser.newPage({viewport:{width:1280,height:840}})
+              p.setDefaultTimeout(5000)
+              const errors=[],requests=[]
+              p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
+              await p.route('https://**/*',r=>{requests.push(r.request().url());return r.abort()})
+              const url=require('node:url').pathToFileURL(process.cwd()+'/index.html').href
+              await p.goto(url+'#accueil')
+              const search=async q=>{await p.fill('#findQ',q);await p.click('#findGo');await p.waitForSelector('.findCard')}
+              assert.equal(await p.locator('.fhTile').count(),17)
+              await search('Corrige mon code Python')
+              assert.equal(await p.locator('#freeHome a[target]').count(),0)
+              assert.equal(requests.length,0)
+              await p.selectOption('#fhAge','4')
+              await p.click('#fhMore summary')
+              await p.evaluate(()=>Promise.all(Array.from(document.querySelectorAll('.fhFace img'),e=>e.decode())))
+              assert.equal(await p.locator('.fhFace img').count(),17)
+              assert.equal(await p.locator('.fhFace[target]').count(),17)
+              console.log('PASS 17 logos and adult/minor access')
+              const save=async(i,n)=>{
+                await p.click('[data-fund="'+i+'"]');await p.fill('#maNum',String(n));await p.click('#maSave')
+                await p.waitForSelector('#fhDialog',{state:'hidden'})
+              }
+              await p.selectOption('#findMode','1')
+              await search('Corrige mon code Python')
+              const first=()=>p.locator('.findTop h3').innerText()
+              assert.match(await first(),/Claude/)
+              await save(2,0)
+              assert.doesNotMatch(await first(),/Claude/)
+              await save(0,7)
+              await p.reload()
+              assert.match(await p.innerText('[data-credit="0"]'),/7 msg/)
+              await p.click('[data-fund="0"]');await p.click('#maMinus')
+              assert.match(await p.innerText('[data-credit="0"]'),/6 msg/)
+              await p.selectOption('#findMode','1')
+              await search('Explique la photosynthèse')
+              await p.click('[data-pick="0"]')
+              await p.waitForSelector('#maText')
+              assert.equal(await p.inputValue('#maText'),'Explique la photosynthèse')
+              assert.match(await p.innerText('#maBalance'),/6 msg/)
+              await p.click('#maBack')
+              await p.waitForSelector('#fhAge')
+              console.log('PASS quotas, exclusion and transfer')
+              for(const l of ['fr','ar','ma','lat','zgh']){
+                await p.evaluate(l=>setLanguage(l),l)
+                await p.selectOption('#findMode','1')
+                for(const width of [320,390,768,1280]){
+                  await p.setViewportSize({width,height:860})
+                  await search('Trouve des études scientifiques avec sources')
+                  assert.match(await first(),/Consensus/)
+                  const w=await p.evaluate(()=>document.documentElement.scrollWidth)
+                  assert.ok(w<=width+1,l+' '+width+' overflow '+w)
+                }
+                console.log('PASS 4 widths',l)
+              }
+              assert.deepEqual(errors,[])
+              assert.deepEqual(requests,[])
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          NODE
