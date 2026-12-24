@@ -1,5 +1,5 @@
 'use strict'
-const key='oustad-16-core'
+const key='oustad-17-core'
 const good=r=>r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')
 async function keep(r,c){
  if(!good(r))throw Error('Unexpected response')
